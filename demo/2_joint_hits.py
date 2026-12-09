@@ -5,7 +5,7 @@ brings the damaged lattice to a limit, from one FEM analysis of the intact desig
 The FEM then needs to analyze only the flagged joint hits.
 
 The demo estimates all joint hits of the square lattice, checks a sample of them with FEM analyses made now, and
-compares the flags with the FEM analysis of every joint hit in the records of the paper.
+compares the flags with the FEM analysis of every joint hit in the saved results of the paper.
 
 Run with    python demo/2_joint_hits.py    (a few minutes, almost all of it in the FEM analyses of the sample)
 """
@@ -36,10 +36,10 @@ print(f"\n  one FEM analysis of a joint hit   {seconds_per_fem:.1f} s")
 print(f"  one graph estimate, with its share of the FEM analysis of the intact design   {seconds_per_estimate:.2f} s "
       f"({seconds_per_fem / seconds_per_estimate:.0f} times faster)")
 
-# ---- 4. All joint hits against the records of the paper
+# ---- 4. All joint hits against the saved results of the paper
 records = recorded_fem_of_every_joint_hit("square")
 found = [j for j in records.failing if j in estimate.flagged]
-print(f"\nAll {len(records.joints)} joint hits against the FEM analyses in the records of the paper")
+print(f"\nAll {len(records.joints)} joint hits against the FEM analyses in the saved results of the paper")
 print(f"  joint hits that fail in the FEM                 {len(records.failing)}")
 print(f"  of these, flagged by the graph estimate         {len(found)}")
 print(f"  flagged joint hits that the FEM has to analyze  {len(estimate.flagged)} of {len(estimate.joints)}")

@@ -21,7 +21,7 @@ lat = PAPER_RES / "07_lattice_generation" / f"{family}__layout.npz"        # the
 if lat.exists():
     z = np.load(lat)
     if z["nodes"].shape != ng.shape or not np.array_equal(z["edges"], eg):
-        print(f"{family} generated lattice taken from the record (the lattice built on this computer differs)", flush=True)
+        print(f"{family} generated lattice loaded from its saved file (the lattice built on this computer differs)", flush=True)
         ng, eg = z["nodes"], z["edges"]
         root, tip = WG.supports(ng)
 cases, F = loads_of(ng)

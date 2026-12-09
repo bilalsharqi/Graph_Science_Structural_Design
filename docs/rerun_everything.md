@@ -1,11 +1,11 @@
 # Rerun every study on a new computer
 
 This page takes a new user from a fresh copy of the repository to a full rerun of the studies and a comparison with the
-records of the paper. The rerun writes into its own folder, so the records of the paper in `results/` stay as they are.
+saved results of the paper. The rerun writes into its own folder, so the saved results of the paper in `results/` stay as they are.
 
 All commands run from the top folder of the repository.
 
-The lattices of the paper are read from the records (`results/02_reference_designs/` and `results/08_candidate_lattices/`),
+The lattices of the paper are read from the saved results (`results/02_reference_designs/` and `results/08_candidate_lattices/`),
 so every computer designs the same lattices. Everything else is computed again.
 
 ## 1. Install and test (about 5 minutes)
@@ -48,7 +48,7 @@ The run can be left alone. `rerun.log` lists every study as it starts and finish
 `logs/results_rerun/queue/`. If the run stops for any reason, start it again with the same command. Finished studies
 are skipped and a long study continues from its saved work.
 
-How long it takes. The records of the paper took about 120 hours of one processor core in total. The longest single
+How long it takes. The saved results of the paper took about 120 hours of one processor core in total. The longest single
 study is the FEM-only design of the Voronoi lattice (about 14 hours), and the multi-fidelity design of the Voronoi
 lattice starts after it. With 16 studies at a time the rerun takes about a day.
 
@@ -58,13 +58,13 @@ lattice starts after it. With 16 studies at a time the rerun takes about a day.
 python studies/compare_with_paper.py results_rerun
 ```
 
-The table lists, for each study, how many records are done and the largest difference from the records of the paper.
+The table lists, for each study, how many records are done and the largest difference from the saved results of the paper.
 Masses, working sets and numbers of FEM analyses should agree. Times are not compared, since they depend on the
 computer.
 
 ## 5. Natural frequencies from MSC Nastran
 
-The frequencies of MSC Nastran need MSC Nastran. Take them from the records of the paper.
+The frequencies of MSC Nastran need MSC Nastran. Take them from the saved results of the paper.
 
 ```
 cp results/09_natural_frequencies/*__nastran.json results_rerun/09_natural_frequencies/

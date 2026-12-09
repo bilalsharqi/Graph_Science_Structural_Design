@@ -16,7 +16,7 @@ import hashlib
 
 from common import *  # noqa: F401,F403
 
-family, method = sys.argv[1], "fem_flag"           # fem_flag is the name of this design in the records
+family, method = sys.argv[1], "fem_flag"           # fem_flag is the name of this design in the saved results
 FE.set_buckling_solver("records")
 n, e, areas_ref, root, tip = reference(family)
 cases, F = loads_of(n)

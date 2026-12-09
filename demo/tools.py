@@ -19,7 +19,7 @@ from latticegraph import gt_surrogate_fem as surrogate              # noqa: E402
 E_MODULUS = settings.E_MOD                # aluminum, 70 GPa
 FLAG_THRESHOLD = scan.FLAG                # a joint hit is flagged when its graph estimate exceeds 0.9 of a limit
 RECORDS = REPO / "results"
-fem.set_buckling_solver("records")        # the frame buckling solver that made the records of the paper
+fem.set_buckling_solver("records")        # the frame buckling solver that made the saved results of the paper
 
 
 # ------------------------------------------------------------------------------------------------ structures and loads
@@ -118,7 +118,7 @@ def fem_analysis_of_joint_hits(lattice, loads, joints):
 
 
 def recorded_fem_of_every_joint_hit(family):
-    """The FEM analysis of every joint hit from the records of the paper (results/04_damage_analysis)."""
+    """The FEM analysis of every joint hit from the saved results of the paper (results/04_damage_analysis)."""
     ratio = {}
     for path in sorted((RECORDS / "04_damage_analysis").glob(f"{family}__joints__*.json")):
         for row in json.loads(path.read_text())["rows"]:
@@ -188,7 +188,7 @@ def figure_graph_against_fem(fem, gt, current, stress):
 
 
 def figure_joint_hits(estimate, records, sample_fem):
-    """The graph estimate of every joint hit against the FEM: the records of the paper and the FEM analyses made now."""
+    """The graph estimate of every joint hit against the FEM: the saved results of the paper and the FEM analyses made now."""
     fig, (a,) = _new_figure(1, "Demo 2. Which joint hits make the wingbox fail, square lattice")
     x = [records.ratio[j] for j in records.joints]; y = [estimate.ratio[j] for j in records.joints]
     top = 1.05 * max(max(x), max(y))
@@ -196,7 +196,7 @@ def figure_joint_hits(estimate, records, sample_fem):
     a.axvline(1.0, color=GRAY, lw=1, ls=":"); a.axhline(FLAG_THRESHOLD, color=GRAY, lw=1, ls="--")
     a.text(1.04, 0.5 * top, "fails in the FEM", color=GRAY, fontsize=9, rotation=90, va="center")
     a.text(0.99 * top, FLAG_THRESHOLD - 0.02 * top, "flagged by the graph estimate", color=GRAY, fontsize=9, ha="right", va="top")
-    a.scatter(x, y, s=22, color=BLUE, alpha=0.75, linewidths=0, label="FEM from the records of the paper")
+    a.scatter(x, y, s=22, color=BLUE, alpha=0.75, linewidths=0, label="FEM from the saved results of the paper")
     a.scatter([sample_fem.ratio[j] for j in sample_fem.joints], [estimate.ratio[j] for j in sample_fem.joints], s=70,
               facecolors="none", edgecolors=ORANGE, linewidths=1.6, label="FEM analysis made now")
     for xi, yi in zip(x, y):                           # an estimate far above the FEM is flagged, so the FEM analyzes it

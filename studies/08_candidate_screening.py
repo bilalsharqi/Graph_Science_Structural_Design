@@ -14,7 +14,7 @@ Every candidate is screened in two ways.
 The number of mechanisms of the pin-jointed graph of the candidate is recorded as well.
 
 The lattice of a candidate is read from results/08_candidate_lattices/. A random lattice can come out
-slightly different on another processor, and the recorded lattices make every computer screen the same candidates.
+slightly different on another processor, and the saved lattices make every computer screen the same candidates.
 The FEM optimization and the FEM analyses of a candidate are saved in logs/checkpoints/ as they are computed, so a run
 that is started again continues where it stopped.
 
@@ -52,11 +52,11 @@ if __name__ == "__main__":
         if exists("08_candidate_screening", f"{family}__{i:02d}"):
             continue
         n, e = LA.build(family, **p)
-        lat = PAPER_RES / "08_candidate_lattices" / f"{family}__{i:02d}.npz"     # the recorded lattice of this candidate
+        lat = PAPER_RES / "08_candidate_lattices" / f"{family}__{i:02d}.npz"     # the saved lattice of this candidate
         if lat.exists():
             z = np.load(lat)
             if z["nodes"].shape != n.shape or not np.array_equal(z["edges"], e):
-                print(f"{family} {i:2d} lattice taken from the record (the lattice built on this computer differs)", flush=True)
+                print(f"{family} {i:2d} lattice loaded from its saved file (the lattice built on this computer differs)", flush=True)
             n, e = z["nodes"], z["edges"]
         root, tip = WG.supports(n)
         cases, F = loads_of(n)

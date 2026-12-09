@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Compare the records of a rerun with the records of the paper.
+"""Compare the records of a rerun with the saved results of the paper.
 
 Every number in a record of the rerun folder is compared with the same number in results/. Times are left out, since
 they depend on the computer, and so are the timing runs and the study of other fields, which hold only times.
@@ -52,7 +52,7 @@ def compare(new, old):
     return len(set(a) & set(b)), largest, different
 
 
-print(f"Records of {RERUN.name} against the records of the paper\n")
+print(f"Results of {RERUN.name} against the saved results of the paper\n")
 print(f"{'study':40s} {'records':>8s} {'values':>9s} {'largest difference':>19s} {'records that differ':>20s}")
 total_different, missing = [], []
 for folder in sorted(p for p in PAPER.iterdir() if p.is_dir() and p.name not in ONLY_TIMES and list(p.glob("*.json"))):
@@ -77,4 +77,4 @@ if total_different:
 else:
     print("\nEvery compared value agrees with the paper.")
 if missing:
-    print(f"\n{len(missing)} records of the paper are not in {RERUN.name} yet, for example {missing[0]}")
+    print(f"\n{len(missing)} saved results of the paper are not in {RERUN.name} yet, for example {missing[0]}")

@@ -58,12 +58,12 @@ NOTES = []
 def same_lattice(n, e, n_ref, e_ref, family, what):
     """Compare a built lattice with its reference. The square and graded hexagonal lattices must be equal. The Voronoi
     lattice is random, and on another processor round-off can move a joint across a threshold of the generator, so that
-    a few members differ. The studies read the lattices of the paper from the records, so a different Voronoi lattice
+    a few members differ. The studies read the lattices of the paper from the saved results, so a different Voronoi lattice
     is reported in a note and is not a failure. Returns True when the lattices are equal."""
     same = n.shape == n_ref.shape and e.shape == e_ref.shape and np.array_equal(e, e_ref) and np.allclose(n, n_ref, rtol=0, atol=1e-12)
     if not same:
         assert family == "voronoi", what
-        NOTES.append(f"{what}: the Voronoi lattice built on this computer differs from the recorded lattice")
+        NOTES.append(f"{what}: the Voronoi lattice built on this computer differs from the saved lattice")
     return same
 
 
@@ -220,6 +220,6 @@ if __name__ == "__main__":
     for note in NOTES:
         print("note:", note)
     if NOTES:
-        print("The studies read the lattices of the paper from the records, so these notes do not affect a rerun.")
+        print("The studies read the lattices of the paper from the saved results, so these notes do not affect a rerun.")
     print(f"\n{len(failed)} of the tests failed." if failed else "\nAll tests passed.")
     sys.exit(1 if failed else 0)

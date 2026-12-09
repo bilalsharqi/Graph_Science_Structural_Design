@@ -78,7 +78,7 @@ Each study is one script in `studies/`, numbered in the order of the paper. `doc
 and table, the script, its command and its records.
 
 `docs/rerun_everything.md` is the step-by-step guide to rerun every study on a new computer and to compare the rerun
-with the records of the paper. In short, the rerun writes into its own folder and one command starts every study.
+with the saved results of the paper. In short, the rerun writes into its own folder and one command starts every study.
 
 ```
 export RESULTS_DIR=results_rerun
@@ -98,8 +98,8 @@ interrupted continues where it stopped.
 | `latticegraph/` | The package. The wingbox and its lattices, the 183 design load cases, the frame FEM, the GT surrogate FEM, the electrical network, the damage model, the graph estimate and the design methods |
 | `demo/` | The three demos, their functions (`tools.py`) and their expected output |
 | `studies/` | One script per study of the paper, the timing runs, the summary, the list of all studies and the comparison of a rerun with the paper |
-| `results/` | The records of the paper, one folder per study (JSON with the settings and results of a run, NPZ with its arrays), and `summary.json` |
-| `paper/` | The scripts that make the tables and figures of the paper from the records, with their output |
+| `results/` | The saved results of the paper, one folder per study (JSON with the settings and results of a run, NPZ with its arrays), and `summary.json` |
+| `paper/` | The scripts that make the tables and figures of the paper from the saved results, with their output |
 | `tests/` | Checks of the package against reference outputs |
 | `docs/reproduce.md` | Every figure and table of the paper with its script, command and records |
 | `docs/rerun_everything.md` | Step-by-step guide to rerun every study on a new computer |

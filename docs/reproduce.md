@@ -1,7 +1,7 @@
 # Reproduce the paper
 
 Every number of the paper comes from a record in `results/`. `studies/summary.py` gathers the records into
-`results/summary.json`, and `paper/tables.py` and `paper/figures.py` make the tables and figures from the records and the
+`results/summary.json`, and `paper/tables.py` and `paper/figures.py` make the tables and figures from the saved results and the
 summary. This page lists, for each figure and table, the study script that wrote the records.
 
 `<family>` is `square`, `graded_hex` or `voronoi`. All commands run from the top folder of the repository.
@@ -41,14 +41,14 @@ summary. This page lists, for each figure and table, the study script that wrote
 
 - The frame FEM follows the conventions of MSC Nastran. The natural frequencies were also computed with MSC Nastran
   (solution 103). The input decks are in `results/09_natural_frequencies/nastran/` and the frequencies read from the
-  Nastran output are in the records `<family>__nastran.json`.
+  Nastran output are in the saved results `<family>__nastran.json`.
 - Each record holds, under `provenance`, the script and the computer that made it. The records were made before the
   scripts and record folders got their present names, so a record names its script by the earlier name. The table below
   gives both. A record can also hold a few fields that the present script no longer writes.
-- The times in the records were measured on one processor core. A rerun on another computer gives the same designs
+- The times in the saved results were measured on one processor core. A rerun on another computer gives the same designs
   and other times.
 
-## Earlier names in the records
+## Earlier names in the saved results
 
 | Name in the provenance of a record | Present name |
 |---|---|

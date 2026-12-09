@@ -17,10 +17,10 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-PAPER_RES = HERE / "results"                                   # the records of the paper
+PAPER_RES = HERE / "results"                                   # the saved results of the paper
 RES = HERE / os.environ.get("RESULTS_DIR", "results")          # the records that this run reads and writes. Set the
                                                                # environment variable RESULTS_DIR to rerun the studies
-                                                               # into another folder and keep the records of the paper.
+                                                               # into another folder and keep the saved results of the paper.
 CHECKPOINTS = HERE / "logs" / RES.name / "checkpoints"         # where a long study saves its work as it runs
 
 from latticegraph import damage as DM, design as DE, fem as FE, generation as GEN, lattices as LA  # noqa: E402,F401
@@ -104,9 +104,9 @@ def case_index(cases, name=ELECTRODE_CASE):
 
 
 def baseline(family):
-    """The baseline lattice of the family: nodes, edges, root, tip. The lattice is read from the records of the paper,
+    """The baseline lattice of the family: nodes, edges, root, tip. The lattice is read from the saved results of the paper,
     where latticegraph.lattices.build wrote it. A random lattice can come out slightly different on another processor,
-    and the recorded lattice makes every computer start from the same lattice."""
+    and the saved lattice makes every computer start from the same lattice."""
     z = np.load(PAPER_RES / "02_reference_designs" / f"{family}.npz")
     n, e = z["nodes"], z["edges"]
     root, tip = WG.supports(n)

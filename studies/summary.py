@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The results of the studies, computed from the records in results/. Every number that the paper reports comes from
+"""The results of the studies, computed from the saved results in results/. Every number that the paper reports comes from
 here. Writes results/summary.json, from which paper/tables.py and paper/figures.py make the tables and figures.
 (10_other_fields.py writes its own summary to results/10_other_fields/summary.json.)
 

@@ -25,7 +25,7 @@ FEM analysis of 9 joint hits
   one FEM analysis of a joint hit   12.1 s
   one graph estimate, with its share of the FEM analysis of the intact design   0.48 s (25 times faster)
 
-All 84 joint hits against the FEM analyses in the records of the paper
+All 84 joint hits against the FEM analyses in the saved results of the paper
   joint hits that fail in the FEM                 60
   of these, flagged by the graph estimate         60
   flagged joint hits that the FEM has to analyze  62 of 84

@@ -222,7 +222,7 @@ elif UNIT == "screen":
     i = int(ARGS[1])
     p = screening.candidates(family)[i]
     n, e = LA.build(family, **p)
-    lat = PAPER_RES / "08_candidate_lattices" / f"{family}__{i:02d}.npz"     # the recorded lattice of this candidate
+    lat = PAPER_RES / "08_candidate_lattices" / f"{family}__{i:02d}.npz"     # the saved lattice of this candidate
     if lat.exists():
         z = np.load(lat); n, e = z["nodes"], z["edges"]
     root, tip = WG.supports(n)
