@@ -32,11 +32,15 @@ conda activate graph-lattice
 
 With pip, `pip install -r requirements.txt` in a Python 3.12 or 3.13 environment does the same.
 
-To check the installation, run the tests of the package (about one minute). Every line should end with "passed".
+To check the installation, run the tests of the package (about one minute).
 
 ```
 python tests/test_package.py
 ```
+
+The last line should read "All tests passed." On some processors the test first prints notes that a Voronoi lattice
+built there differs slightly from the saved one. The studies use the saved lattices, so these notes do not affect
+the results.
 
 ## Demos
 

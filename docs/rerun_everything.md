@@ -16,7 +16,9 @@ conda activate graph-lattice
 python tests/test_package.py
 ```
 
-Every line of the test should end with "passed".
+The last line should read "All tests passed." On some processors the test first prints notes that a Voronoi lattice
+built there differs slightly from the saved one. The studies use the saved lattices, so these notes do not affect
+the results.
 
 ## 2. Run the demos (about 5 minutes)
 
@@ -61,6 +63,12 @@ python studies/compare_with_paper.py results_rerun
 The table lists, for each study, how many records are done and the largest difference from the saved results of the paper.
 Masses, working sets and numbers of FEM analyses should agree. Times are not compared, since they depend on the
 computer.
+
+Three results are expected to differ on another processor. The screening candidates `voronoi__06`, `voronoi__07` and
+`voronoi__08` are mechanisms, which the paper sets aside. The GT surrogate FEM cannot analyze a mechanism, so its graph
+estimate on these three candidates depends on round-off, and no table, figure or number of the paper uses them. Two
+single values may also differ, in `02_reference_designs/voronoi__mesh` and `04_damage_analysis/voronoi__resistance`.
+Both are numbers close to zero that differ by round-off.
 
 ## 5. Natural frequencies from MSC Nastran
 
