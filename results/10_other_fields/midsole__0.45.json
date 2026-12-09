@@ -1,0 +1,38 @@
+{
+ "field": "midsole",
+ "size": 0.45,
+ "n_joints": 16814,
+ "n_elements": 64296,
+ "fem_unknowns": 95892,
+ "t_model": 0.20073807700100588,
+ "t_fem_state": 13.205389583999931,
+ "t_fem_states": [
+  13.205389583999931,
+  12.343906038004206,
+  14.81114195700502
+ ],
+ "t_network_scan_timed": 6.117432644998189,
+ "t_network_setup": 0.1335785664996365,
+ "n_members_timed": 4096,
+ "fem_scan": 849053.7286928596,
+ "network_scan": 94.06372549793102,
+ "speedup": 9026.367222841232,
+ "max_diff_vs_inverse": null,
+ "peak_memory_gb": 5.437008,
+ "provenance": {
+  "script": "studies/p10_fields.py",
+  "script_md5": "a89b9f6f940ef891e717b0e43b3fad08",
+  "package_md5": "150610b198571c3d954e76857692c290",
+  "date": "2026-11-17 17:38:40",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v553-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "nastran",
+  "elements_per_member": 1
+ }
+}

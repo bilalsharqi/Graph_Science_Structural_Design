@@ -1,0 +1,55 @@
+{
+ "family": "square",
+ "run": "truss183",
+ "start": "oneshot183",
+ "mass": 13.611996137889536,
+ "mass_fem": 13.606826028330048,
+ "n_fem": 9,
+ "dm_pct": 0.037996440527154896,
+ "mass_oneshot": 14.118345798924722,
+ "dm_oneshot_pct": 3.7592879451068706,
+ "converged": true,
+ "n_steps": 6,
+ "fem_analyses": 1,
+ "counts": {
+  "fem_struct": 0,
+  "fem_buck": 0,
+  "truss_struct": 6,
+  "check_struct": 1,
+  "check_buck": 183
+ },
+ "hist": [
+  14.118345798924722,
+  13.704809828307647,
+  13.654368984256333,
+  13.621128594867068,
+  13.615099820642184,
+  13.611996137889536
+ ],
+ "t_check_records": 17.897527730000093,
+ "wall_records": 17.934086629000376,
+ "t_surrogate_records": 0.03655889900028342,
+ "check": {
+  "passed": true,
+  "sigma_mpa": 219.4380299342314,
+  "asm": 0.5483960956127859,
+  "tip_mm": 116.44688433147759,
+  "joint": 4.0
+ },
+ "provenance": {
+  "script": "studies/p7_truss.py",
+  "script_md5": "b2275c5e311e6ceeaeacc2d5a20746d7",
+  "package_md5": "150610b198571c3d954e76857692c290",
+  "date": "2026-11-19 17:30:09",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ }
+}

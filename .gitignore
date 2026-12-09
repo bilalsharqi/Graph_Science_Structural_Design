@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+results_rerun/
+demo/output/
+rerun.log
+.DS_Store

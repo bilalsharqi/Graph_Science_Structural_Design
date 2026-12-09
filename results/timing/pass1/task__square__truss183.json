@@ -1,0 +1,53 @@
+[
+ {
+  "t": 63.41836403901107,
+  "t_layout": 0.0,
+  "t_graph": 0.035008865990675986,
+  "t_check": 63.38334926200332,
+  "mass": 13.555790987474802,
+  "n_iter": 8,
+  "date": "2026-11-15 17:33:38",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  }
+ },
+ {
+  "t": 64.50093145799474,
+  "t_layout": 0.0,
+  "t_graph": 0.032351362984627485,
+  "t_check": 64.46857521001948,
+  "mass": 13.555790987474802,
+  "n_iter": 8,
+  "date": "2026-11-15 17:34:44",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  }
+ },
+ {
+  "t": 64.67792319899308,
+  "t_layout": 0.0,
+  "t_graph": 0.032644638005876914,
+  "t_check": 64.64527348798583,
+  "mass": 13.555790987474802,
+  "n_iter": 8,
+  "date": "2026-11-15 17:35:49",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  }
+ }
+]

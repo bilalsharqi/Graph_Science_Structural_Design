@@ -1,0 +1,38 @@
+{
+ "field": "wingbox",
+ "size": 3.0,
+ "n_joints": 2322,
+ "n_elements": 11893,
+ "fem_unknowns": 13608,
+ "t_model": 0.25982931399630615,
+ "t_fem_state": 0.2839514794977731,
+ "t_fem_states": [
+  0.2808060809984454,
+  0.2839514794977731,
+  0.28752757999973255
+ ],
+ "t_network_scan_timed": 0.28376523650149466,
+ "t_network_setup": 0.005739061500207754,
+ "n_members_timed": 4096,
+ "fem_scan": 3377.0349456670156,
+ "network_scan": 0.8130059802722549,
+ "speedup": 4153.763966823631,
+ "max_diff_vs_inverse": null,
+ "peak_memory_gb": 0.495764,
+ "provenance": {
+  "script": "studies/p10_fields.py",
+  "script_md5": "a89b9f6f940ef891e717b0e43b3fad08",
+  "package_md5": "150610b198571c3d954e76857692c290",
+  "date": "2026-11-17 17:34:39",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v553-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "nastran",
+  "elements_per_member": 1
+ }
+}

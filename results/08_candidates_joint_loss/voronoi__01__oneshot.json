@@ -1,0 +1,41 @@
+{
+ "family": "voronoi",
+ "index": 1,
+ "params": {
+  "density_scale": 0.9343473007684735,
+  "root_density_scale": 1.5670982074712012,
+  "tip_density_scale": 0.6618843288734404,
+  "random_seed": 528
+ },
+ "n_nodes": 256,
+ "n_members": 1262,
+ "n_states": 240,
+ "mechanisms": 0,
+ "mass_intact_oneshot": 22.921007495784426,
+ "mass_intact_fem": 20.53673010460477,
+ "flag": 0.9,
+ "target": 0.6633,
+ "eta": 0.5,
+ "damp": 0.5,
+ "window": 5,
+ "tol": 0.01,
+ "mass": 28.65005717153248,
+ "t_oneshot_records": 8.196464151999862,
+ "provenance": {
+  "script": "studies/p8_damage_tolerant.py",
+  "script_md5": "cbb5c69cdae8dd42c6e5b5e706ef2cc0",
+  "package_md5": "2cc3c3b51f9a56e337258f723a133ef0",
+  "date": "2026-12-08 13:14:38",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ },
+ "times_note": "t_oneshot_records is the time of the record of 2026-11-19 of this candidate (same computer as the other record times); the rerun with the load transfer changed the loads after a joint hit and not the amount of work of this step"
+}

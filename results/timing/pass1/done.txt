@@ -1,0 +1,179 @@
+call square
+call square rep=2
+call square rep=3
+call square rep=4
+call square rep=5
+statics square
+intact square
+res square
+modes square
+state square joints 0
+state square joints 1
+state square joints 2
+state square joints 3
+state square joints 4
+state square joints 5
+state square members 0
+state square members 1
+state square members 2
+state square members 3
+state square members 4
+state square members 5
+gscan square joints
+gscan square members
+call graded_hex
+call graded_hex rep=2
+call graded_hex rep=3
+call graded_hex rep=4
+call graded_hex rep=5
+statics graded_hex
+intact graded_hex
+res graded_hex
+modes graded_hex
+state graded_hex joints 0
+state graded_hex joints 1
+state graded_hex joints 2
+state graded_hex joints 3
+state graded_hex joints 4
+state graded_hex joints 5
+state graded_hex members 0
+state graded_hex members 1
+state graded_hex members 2
+state graded_hex members 3
+state graded_hex members 4
+state graded_hex members 5
+gscan graded_hex joints
+gscan graded_hex members
+call voronoi
+call voronoi rep=2
+call voronoi rep=3
+call voronoi rep=4
+call voronoi rep=5
+statics voronoi
+intact voronoi
+res voronoi
+modes voronoi
+state voronoi joints 0
+state voronoi joints 1
+state voronoi joints 2
+state voronoi joints 3
+state voronoi joints 4
+state voronoi joints 5
+state voronoi members 0
+state voronoi members 1
+state voronoi members 2
+state voronoi members 3
+state voronoi members 4
+state voronoi members 5
+gscan voronoi joints
+gscan voronoi members 0 221
+gscan voronoi members 221 442
+gscan voronoi members 442 663
+gscan voronoi members 663 884
+gscan voronoi members 884 1105
+gscan voronoi members 1105 1326
+task square truss183 rep=1
+task square truss183 rep=2
+task square truss183 rep=3
+task square oneshot183 rep=1
+task square oneshot183 rep=2
+task square oneshot183 rep=3
+task square gen_oneshot183 rep=1
+task square gen_oneshot183 rep=2
+task square gen_oneshot183 rep=3
+task graded_hex truss183 rep=1
+task graded_hex truss183 rep=2
+task graded_hex truss183 rep=3
+task graded_hex oneshot183 rep=1
+task graded_hex oneshot183 rep=2
+task graded_hex oneshot183 rep=3
+task graded_hex gen_oneshot183 rep=1
+task graded_hex gen_oneshot183 rep=2
+task graded_hex gen_oneshot183 rep=3
+task voronoi truss183 rep=1
+task voronoi truss183 rep=2
+task voronoi truss183 rep=3
+task voronoi oneshot183 rep=1
+task voronoi oneshot183 rep=2
+task voronoi oneshot183 rep=3
+task voronoi gen_oneshot183 rep=1
+task voronoi gen_oneshot183 rep=2
+task voronoi gen_oneshot183 rep=3
+task square fem183 rep=1
+task square fem183 rep=2
+task square fem183 rep=3
+task graded_hex fem183 rep=1
+task graded_hex fem183 rep=2
+task graded_hex fem183 rep=3
+fscan square joints 0 21
+fscan square joints 21 42
+fscan square joints 42 63
+fscan square joints 63 84
+screen square 0
+screen square 1
+screen square 2
+screen square 3
+screen square 4
+screen square 5
+screen square 6
+screen square 7
+screen square 8
+screen square 9
+screen square 10
+screen square 11
+screen graded_hex 0
+screen graded_hex 1
+screen graded_hex 2
+screen graded_hex 3
+screen graded_hex 4
+screen graded_hex 5
+screen graded_hex 6
+screen graded_hex 7
+screen graded_hex 8
+screen graded_hex 9
+screen graded_hex 10
+screen graded_hex 11
+screen voronoi 0
+screen voronoi 1
+screen voronoi 2
+screen voronoi 3
+screen voronoi 4
+screen voronoi 5
+screen voronoi 6
+screen voronoi 7
+screen voronoi 8
+screen voronoi 9
+design square 08_candidate_screening/square__00
+design square 08_candidate_screening/square__01
+design square 08_candidate_screening/square__02
+design square 08_candidate_screening/square__03
+design square 08_candidate_screening/square__04
+design square 08_candidate_screening/square__05
+design square 08_candidate_screening/square__06
+design square 08_candidate_screening/square__07
+design square 08_candidate_screening/square__08
+design square 08_candidate_screening/square__09
+design square 08_candidate_screening/square__10
+design square 08_candidate_screening/square__11
+design graded_hex 08_candidate_screening/graded_hex__00
+design graded_hex 08_candidate_screening/graded_hex__01
+design graded_hex 08_candidate_screening/graded_hex__02
+design graded_hex 08_candidate_screening/graded_hex__03
+design graded_hex 08_candidate_screening/graded_hex__04
+design graded_hex 08_candidate_screening/graded_hex__05
+design graded_hex 08_candidate_screening/graded_hex__06
+design graded_hex 08_candidate_screening/graded_hex__07
+design graded_hex 08_candidate_screening/graded_hex__08
+design graded_hex 08_candidate_screening/graded_hex__09
+design graded_hex 08_candidate_screening/graded_hex__10
+design graded_hex 08_candidate_screening/graded_hex__11
+design voronoi 08_candidate_screening/voronoi__00
+design voronoi 08_candidate_screening/voronoi__01
+design voronoi 08_candidate_screening/voronoi__02
+design voronoi 08_candidate_screening/voronoi__03
+design voronoi 08_candidate_screening/voronoi__04
+design voronoi 08_candidate_screening/voronoi__05
+design voronoi 08_candidate_screening/voronoi__06
+design voronoi 08_candidate_screening/voronoi__07
+design voronoi 08_candidate_screening/voronoi__08
+design voronoi 08_candidate_screening/voronoi__09

@@ -1,0 +1,34 @@
+Graph estimate of 84 joint hits in 40 s, 62 flagged (above 0.9 of a limit)
+
+FEM analysis of 9 joint hits
+   FEM analysis of the hit at joint 3 done
+   FEM analysis of the hit at joint 13 done
+   FEM analysis of the hit at joint 23 done
+   FEM analysis of the hit at joint 33 done
+   FEM analysis of the hit at joint 43 done
+   FEM analysis of the hit at joint 56 done
+   FEM analysis of the hit at joint 66 done
+   FEM analysis of the hit at joint 76 done
+   FEM analysis of the hit at joint 86 done
+
+  joint   graph estimate   FEM     flagged   fails in the FEM     (largest ratio to a limit, above 1 fails)
+      3             3.49    3.51   yes       yes
+     13             2.64    2.68   yes       yes
+     23             2.53    2.57   yes       yes
+     33             0.75    0.77   no        no
+     43             0.75    0.76   no        no
+     56             2.75    2.89   yes       yes
+     66             2.11    2.26   yes       yes
+     76             1.35    1.43   yes       yes
+     86             0.74    0.76   no        no
+
+  one FEM analysis of a joint hit   12.1 s
+  one graph estimate, with its share of the FEM analysis of the intact design   0.48 s (25 times faster)
+
+All 84 joint hits against the FEM analyses in the records of the paper
+  joint hits that fail in the FEM                 60
+  of these, flagged by the graph estimate         60
+  flagged joint hits that the FEM has to analyze  62 of 84
+  rank correlation of graph estimate and FEM      0.93
+
+Figure saved in demo/output/2_joint_hits.png

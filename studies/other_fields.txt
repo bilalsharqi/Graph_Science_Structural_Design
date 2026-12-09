@@ -1,0 +1,20 @@
+# The study of lattices of other fields, which measures times. Run it one task at a time on a computer free of other work.
+# Usage: python3 studies/run_queue.py studies/other_fields.txt 1
+10_other_fields/wingbox__1.json	python3 studies/10_other_fields.py wingbox 1
+10_other_fields/wingbox__2.json	python3 studies/10_other_fields.py wingbox 2
+10_other_fields/wingbox__3.json	python3 studies/10_other_fields.py wingbox 3
+10_other_fields/wingbox__4.json	python3 studies/10_other_fields.py wingbox 4
+10_other_fields/wingbox__5.json	python3 studies/10_other_fields.py wingbox 5
+10_other_fields/midsole__1.2.json	python3 studies/10_other_fields.py midsole 1.2
+10_other_fields/midsole__0.85.json	python3 studies/10_other_fields.py midsole 0.85
+10_other_fields/midsole__0.6.json	python3 studies/10_other_fields.py midsole 0.6
+10_other_fields/midsole__0.45.json	python3 studies/10_other_fields.py midsole 0.45
+10_other_fields/scaffold__300.json	python3 studies/10_other_fields.py scaffold 300
+10_other_fields/scaffold__1000.json	python3 studies/10_other_fields.py scaffold 1000
+10_other_fields/scaffold__2000.json	python3 studies/10_other_fields.py scaffold 2000
+10_other_fields/scaffold__3000.json	python3 studies/10_other_fields.py scaffold 3000
+10_other_fields/nanowire__1.json	python3 studies/10_other_fields.py nanowire 1
+10_other_fields/nanowire__2.json	python3 studies/10_other_fields.py nanowire 2
+10_other_fields/nanowire__4.json	python3 studies/10_other_fields.py nanowire 4
+10_other_fields/nanowire__8.json	python3 studies/10_other_fields.py nanowire 8
+10_other_fields/summary.json	python3 studies/10_other_fields.py summary	10_other_fields/wingbox__1.json,10_other_fields/wingbox__2.json,10_other_fields/wingbox__3.json,10_other_fields/wingbox__4.json,10_other_fields/wingbox__5.json,10_other_fields/midsole__1.2.json,10_other_fields/midsole__0.85.json,10_other_fields/midsole__0.6.json,10_other_fields/midsole__0.45.json,10_other_fields/scaffold__300.json,10_other_fields/scaffold__1000.json,10_other_fields/scaffold__2000.json,10_other_fields/scaffold__3000.json,10_other_fields/nanowire__1.json,10_other_fields/nanowire__2.json,10_other_fields/nanowire__4.json,10_other_fields/nanowire__8.json

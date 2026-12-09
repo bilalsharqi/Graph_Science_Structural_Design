@@ -1,0 +1,38 @@
+{
+ "family": "voronoi",
+ "run": "oneshot183",
+ "mass": 22.022956515789968,
+ "mass_baseline_fem": 19.70962877032732,
+ "dm_vs_baseline_fem_pct": 11.737043718171613,
+ "check": {
+  "passed": true,
+  "sigma_mpa": 152.71374670376045,
+  "asm": 0.5310000859424775,
+  "tip_mm": 75.25561111061225,
+  "joint": 4.0
+ },
+ "wall_records": 55.566541400999995,
+ "converged": null,
+ "n_iter": 0,
+ "counts": {
+  "truss_struct": 2,
+  "check_struct": 1,
+  "check_buck": 183
+ },
+ "provenance": {
+  "script": "studies/p7_generation.py",
+  "script_md5": "501d5a218ef4cb0ad59425d831df8df8",
+  "package_md5": "98a4ae884e16ddb2ec2407ac93ffb2d4",
+  "date": "2026-11-11 23:41:46",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v378-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "family": "graded_hex",
+ "run": "fem183",
+ "mass": 18.652974168915566,
+ "mass_baseline_fem": 17.916054720538558,
+ "dm_vs_baseline_fem_pct": 4.113179267822953,
+ "check": {
+  "passed": true,
+  "sigma_mpa": 199.81834227999536,
+  "asm": 0.543392210508083,
+  "tip_mm": 117.76748114682833,
+  "joint": 4.0
+ },
+ "wall_records": 201.3054045990002,
+ "converged": true,
+ "n_iter": 9,
+ "counts": {
+  "fem_struct": 9,
+  "fem_buck": 1647,
+  "truss_struct": 0,
+  "check_struct": 0,
+  "check_buck": 0
+ },
+ "hist": [
+  48.42484647907821,
+  17.004149032155063,
+  20.49339883985992,
+  18.332929894063675,
+  18.770394608489454,
+  18.601337911431898,
+  18.660231642935443,
+  18.6446624102836,
+  18.652974168915566
+ ],
+ "provenance": {
+  "script": "studies/p7_generation.py",
+  "script_md5": "501d5a218ef4cb0ad59425d831df8df8",
+  "package_md5": "98a4ae884e16ddb2ec2407ac93ffb2d4",
+  "date": "2026-11-11 23:42:51",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v378-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ }
+}
