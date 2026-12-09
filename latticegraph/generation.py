@@ -69,11 +69,12 @@ def min_root_disjoint_paths_per_station(nodes, edges, root_tol=1e-9):
     return out
 
 
-def generate(family, loads, cap=4.0):
+def generate(family, loads, cap=4.0, baseline=None):
     """The lattice of the family laid out by the current of the load cases. loads(nodes) returns the
-    (6-DOF) load matrix of the cases on a lattice. Returns dict(nodes, edges, root, tip, profile,
-    rho, cell, k_paths, demand, baseline)."""
-    n0, e0 = build(family)
+    (6-DOF) load matrix of the cases on a lattice. baseline: the (nodes, edges) of the baseline lattice
+    whose current gives the load profile (by default the baseline lattice is built). Returns
+    dict(nodes, edges, root, tip, profile, rho, cell, k_paths, demand, baseline)."""
+    n0, e0 = build(family) if baseline is None else baseline
     F0 = loads(n0)
     d = demand(n0, e0, F0, E_MOD, area=A_INIT)
     if family in ("square", "graded_hex"):
