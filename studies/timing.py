@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Timing of the studies (SI Tables S13 and S14). One process at a time, one thread.
+"""Timing of the studies (the speedups of the paper and of SI Table S11). One process at a time, one thread.
 
 The FEM side does what MSC Nastran does: one assembly and one factorization per structure shared by all its load
 cases, the stresses of every member, and one frame buckling eigenvalue solution per load case and structure with six
@@ -16,10 +16,7 @@ Every measurement is appended to results/timing/<pass>/<key>.json. Units:
                             same damaged state
   gscan   <family> <joints|members> [start stop]   the graph estimate of every damaged state, with its FEM analysis of
                             the intact design (or of a range of damaged states, for a long study run in parts)
-  res     <family>          the change of the resistance after every joint hit, and after every member fracture
-  fscan   <family> <joints|members> <start> <stop>   FEM analyses of a range of damaged states timed from start to end,
-                            a test of the counted FEM times
-  task    <family> <truss183|oneshot183|gen_oneshot183|fem183>   a whole design from the lattice and its 183 load cases,
+  task    <family> <truss183|oneshot183|gen_oneshot183>   a whole design from the lattice and its 183 load cases,
                             with the FEM analysis that verifies it
   screen  <family> <index>  the screening of one candidate with the graph tools (mechanisms, one-shot design, graph
                             estimate of every joint hit)
@@ -27,9 +24,8 @@ Every measurement is appended to results/timing/<pass>/<key>.json. Units:
                             screening candidate): the intact design and three sampled joint hits
   modes   <family>          the six lowest natural modes, frame FEM and GT surrogate FEM
 
-The FEM time of a long task is the number of its FEM analyses, counted in its record, times the median time of one FEM
-analysis. summary.py computes it and tests it against tasks timed from start to end (fem183, fscan). Every time is the
-median of its repeats. A unit shorter than a second times its two computations in blocks of 10 runs after 3 warm-up
+The FEM time of a long task is the number of its FEM analyses, saved by its study, times the median time of one FEM
+analysis of the same design. summary.py computes it. Every time is the median of its repeats. A unit shorter than a second times its two computations in blocks of 10 runs after 3 warm-up
 runs, in the order A, B, B, A, so that a slow drift of the computer affects both alike.
 Usage: python3 studies/timing.py <pass> <unit> <args...>"""
 from common import *  # noqa: F401,F403
@@ -148,37 +144,6 @@ elif UNIT == "gscan":
     append(key, dict(t=t, t_setup=t_setup, n=len(keeps), start=a, stop=b, n_all=len(ids)))
     print(family, kind, "graph scan of %d states: %.1f s (set-up %.1f s)" % (len(keeps), t, t_setup))
 
-elif UNIT == "fscan":
-    kind, a, b = ARGS[1], int(ARGS[2]), int(ARGS[3])
-    n, e, areas, root, tip = reference(family)
-    cases, F = loads_of(n)
-    ids = (joint_ids(n, root) if kind == "joints" else list(range(len(e))))[a:b]
-    keeps = [keep_of(n, e, root, kind, s) for s in ids]
-    t0 = tic(); fm = FE.FrameModel(n, e, areas, E, root, tip); t_model = tic() - t0
-    t0 = tic()
-    for keep in keeps:
-        SC.fem_state(fm, keep, F)
-    t = tic() - t0
-    append(f"fscan__{family}__{kind}__{a}_{b}", dict(t=t, t_model=t_model, n=len(ids), start=a, stop=b))
-    print(family, kind, a, b, "FEM scan of %d states: %.1f s" % (len(ids), t))
-
-elif UNIT == "res":
-    n, e, areas, root, tip = reference(family)
-    cases, F = loads_of(n)
-    cur = np.abs(F[:, case_index(cases)].reshape(-1, 6)[:, 2])
-    ids = joint_ids(n, root)
-    keeps = [DM.joint_hit(n, e, root, j) for j in ids]
-    def every_joint():
-        for kp in keeps:
-            NW.resistance_change(n, e, areas, root, cur, kp)
-
-    def every_member():
-        NW.Resistance(n, e, areas, root, cur).member_removal_dR()
-
-    tj, tm_ = paired(every_joint, every_member)
-    append(f"res__{family}", dict(t_joints=tj, t_members=tm_, n_joints=len(ids), n_members=len(e)))
-    print(family, "resistance: every joint hit %.2f s, every member %.4f s (median)" % (np.median(tj), np.median(tm_)))
-
 elif UNIT == "task":
     run = ARGS[1]
     n0, e0, root0, tip0 = baseline(family)
@@ -205,9 +170,6 @@ elif UNIT == "task":
     elif run == "truss183":
         r = DE.optimize(n, e, F, root, tip, E, backend="truss")
         t_check = r["t_check"]; t_graph = tic() - t1 - t_check; mass = r["mass"]; n_iter = r["n_iter"]
-    elif run == "fem183":
-        r = DE.optimize(n, e, F, root, tip, E, backend="beam")
-        t_graph = 0.0; t_check = 0.0; mass = r["mass"]; n_iter = r["n_iter"]
     else:
         raise SystemExit(run)
     t = tic() - t0

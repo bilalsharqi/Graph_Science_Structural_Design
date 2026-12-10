@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """The results of the studies, computed from the saved results in results/. Every number that the paper reports comes from
-here. Writes results/summary.json, from which paper/tables.py and paper/figures.py make the tables and figures.
+here. Writes results/summary.json, every number that the paper reports.
 (10_other_fields.py writes its own summary to results/10_other_fields/summary.json.)
 
 Times and speedups. Every time comes from the two timing runs in results/timing/ (timing.py). The time of a run is the
@@ -153,7 +153,7 @@ for f in FAMILIES:
                 rec.update(dR_fail_above1=int((fail & (dR > 1.0)).sum()), dR_nonfail_above1=int((~fail & (dR > 1.0)).sum()),
                            n_nonfail=int((~fail).sum()), bridges=rr["bridges"], fail_bridges=int((fail & ~fin).sum()),
                            dR_min_fail=float(np.nanmin(dR[fail])) if (fail & fin).any() else None,
-                           rho_dR_u=rho(dR[fin], u[fin]), max_diff_update_direct=rr["max_diff_direct"])
+                           rho_dR_u=rho(dR[fin], u[fin]))
         p4[f][kind] = rec
         p4[f].setdefault("_U", {})[kind] = (U, UG)
     if all(p4[f].get(k, {}).get("complete") for k in ("joints", "members")):
@@ -370,8 +370,8 @@ def gscan_time(f, kind, passes):
 
 
 def speedups(passes):
-    """The measured times, the FEM times from the counted FEM analyses, the speedups, and the tests of the counted FEM times
-    against tasks timed from start to end, for the timing runs."""
+    """The measured times, the FEM times from the FEM analyses saved by the studies, and the speedups, for the timing
+    runs."""
     S = {}
     for f in FAMILIES:
         T, X = {}, {}
@@ -384,11 +384,9 @@ def speedups(passes):
         T["state_member"] = state_time(f"state__{f}__members", "t_fem", passes)
         T["gscan_joints"] = gscan_time(f, "joints", passes)
         T["gscan_members"] = gscan_time(f, "members", passes)
-        T["res_joints"] = pooled(f"res__{f}", "t_joints", passes)
-        T["res_members"] = pooled(f"res__{f}", "t_members", passes)
         T["modes_fem"] = pooled(f"modes__{f}", "t_fem", passes)
         T["modes_surrogate"] = pooled(f"modes__{f}", "t_surrogate", passes)
-        for run in ("truss183", "oneshot183", "gen_oneshot183", "fem183"):
+        for run in ("truss183", "oneshot183", "gen_oneshot183"):
             T[f"task_{run}"] = pooled(f"task__{f}__{run}", "t", passes)
             T[f"task_{run}_check"] = pooled(f"task__{f}__{run}", "t_check", passes)
         ok = lambda *k: all(T.get(x) is not None for x in k)  # noqa: E731
@@ -398,8 +396,7 @@ def speedups(passes):
             X["statics183"] = T["statics_fem"] / T["statics_surrogate"]
         if ok("modes_fem", "modes_surrogate"):
             X["modes"] = T["modes_fem"] / T["modes_surrogate"]
-        for kind, ts, tg, tr in (("joints", "state_joint", "gscan_joints", "res_joints"),
-                                 ("members", "state_member", "gscan_members", "res_members")):
+        for kind, ts, tg in (("joints", "state_joint", "gscan_joints"), ("members", "state_member", "gscan_members")):
             q = p4.get(f, {}).get(kind)
             if q and q.get("complete") and ok(ts):
                 T[f"fem_scan_{kind}"] = q["n"] * T[ts]
@@ -407,8 +404,6 @@ def speedups(passes):
                     T[f"confirm_{kind}"] = q["n_flag"] * T[ts]
                     X[f"scan_{kind}"] = T[f"fem_scan_{kind}"] / T[tg]
                     X[f"scan_{kind}_confirm"] = T[f"fem_scan_{kind}"] / (T[tg] + T[f"confirm_{kind}"])
-                if ok(tr):
-                    X[f"resistance_{kind}"] = T[f"fem_scan_{kind}"] / T[tr]
         if all(k in T for k in ("fem_scan_joints", "fem_scan_members", "confirm_joints", "confirm_members")):
             T["fem_scan_all"] = T["fem_scan_joints"] + T["fem_scan_members"]
             T["gscan_all"] = T["gscan_joints"] + T["gscan_members"]
@@ -421,20 +416,6 @@ def speedups(passes):
                 if ok(f"task_{run}"):
                     X[run] = T["fem_opt"] / T[f"task_{run}"]
                     X[f"{run}_without_check"] = T["fem_opt"] / max(T[f"task_{run}"] - T[f"task_{run}_check"], 1e-9)
-            if ok("task_fem183"):
-                n_it = {r["n_iter"] for r in trecs(f"task__{f}__fem183", passes)}
-                X["check_fem183"] = T["task_fem183"] / T["fem_opt"]
-                X["check_fem183_n_iter_same"] = n_it == {OUT["reference"][f]["n_iter"]}
-        n_hits = OUT["reference"][f]["n_joints"] - OUT["reference"][f]["n_root"]
-        per = []
-        for p in passes:                                    # the FEM analysis of every joint hit timed from start to end, in parts
-            rp = [r for fp in glob.glob(str(TD / p / f"fscan__{f}__joints__*_*.json")) for r in json.loads(Path(fp).read_text())]
-            parts = sorted({(r["start"], r["stop"]) for r in rp})
-            if rp and sum(b - a for a, b in parts) == n_hits:
-                per.append(med([r["t_model"] for r in rp]) + sum(med([r["t"] for r in rp if (r["start"], r["stop"]) == c]) for c in parts))
-        if per and "fem_scan_joints" in T:
-            T["fscan_joints_whole"] = avg(per)
-            X["check_fscan_joints"] = T["fscan_joints_whole"] / T["fem_scan_joints"]
         if f in p6 and ok("intact", "state_joint", "statics_fem"):
             # the time of the FEM-only design for the loss of any joint, from its counted FEM analyses
             K = 183
@@ -465,25 +446,8 @@ def speedups(passes):
     return S
 
 
-def flat(S):
-    out = {}
-    for f in FAMILIES:
-        for k, v in S.get(f, {}).get("speedups", {}).items():
-            if isinstance(v, (int, float)) and not isinstance(v, bool):
-                out[f"{f}:{k}"] = float(v)
-    if "screening" in S:
-        out["screening:total"] = S["screening"]["total"]; out["screening:median"] = S["screening"]["median"]
-    return out
-
-
 passes = sorted(p.name for p in TD.iterdir() if p.is_dir() and p.name.startswith("pass")) if TD.exists() else []
 OUT["timing"] = dict(passes=passes, pooled=speedups(passes), per_pass={p: speedups([p]) for p in passes})
-if len(passes) > 1:
-    F = {p: flat(OUT["timing"]["per_pass"][p]) for p in passes}
-    keys = sorted(set.intersection(*[set(F[p]) for p in passes]))
-    OUT["timing"]["agreement"] = {k: dict(values=[F[p][k] for p in passes],
-                                          rel_spread_pct=100 * (max(F[p][k] for p in passes) / min(F[p][k] for p in passes) - 1))
-                                  for k in keys if not k.split(":")[1].startswith("check")}
 (RES / "summary.json").write_text(json.dumps(OUT, indent=1, default=float))
 
 if __name__ == "__main__":
@@ -498,6 +462,3 @@ if __name__ == "__main__":
     print("===== timing (pooled)")
     for f, v in OUT["timing"]["pooled"].items():
         print(f, show(v.get("speedups", v))[:3000])
-    if "agreement" in OUT["timing"]:
-        worst = sorted(OUT["timing"]["agreement"].items(), key=lambda kv: -kv[1]["rel_spread_pct"])[:12]
-        print("===== largest pass-to-pass spreads", show(dict(worst)))

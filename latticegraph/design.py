@@ -241,44 +241,14 @@ def optimize(nodes, edges, cases, root, tip, E=E_MOD, backend="beam", states=Non
                 check=chk, wall=time.perf_counter() - t0, counts=cnt, t_check=t_check)
 
 
-def _demand_damaged(nodes, edges, F, E, keep, root, area=A_MIN):
-    """d_e of the lattice with the members ~keep removed, as demand: the loads of the removed joints go to
-    the surviving joints (damage.transfer_loads), and the joints cut off from the root are grounded with it;
-    one factorization for every case."""
-    import scipy.sparse as sp
-    from scipy.sparse.linalg import splu
-    from .network import root_boundary_nodes, vertical_loads
-    n = len(nodes); keep = np.asarray(keep, bool)
-    F = transfer_loads(nodes, edges, root, keep, F)
-    ee = edges[keep]
-    k = float(E) * area / np.linalg.norm(nodes[ee[:, 1]] - nodes[ee[:, 0]], axis=1)
-    Lap = sp.coo_matrix((np.r_[-k, -k, k, k], (np.r_[ee[:, 0], ee[:, 1], ee[:, 0], ee[:, 1]],
-                                               np.r_[ee[:, 1], ee[:, 0], ee[:, 0], ee[:, 1]])), shape=(n, n)).tocsr()
-    gnd = np.union1d(root_boundary_nodes(nodes, axis=1), orphans(edges, n, root, keep))
-    free = np.setdiff1d(np.arange(n), gnd)
-    fv = np.column_stack([vertical_loads(F[:, c], n) for c in range(F.shape[1])])
-    phi = np.zeros((n, F.shape[1]))
-    phi[free] = splu(Lap[free][:, free].tocsc()).solve(np.ascontiguousarray(fv[free]))
-    cur = np.zeros((len(edges), F.shape[1]))
-    cur[keep] = np.abs(k[:, None] * (phi[ee[:, 0]] - phi[ee[:, 1]]))
-    peak = cur.max(axis=0)
-    return (cur[:, peak > 0] / peak[peak > 0]).max(axis=1) if np.any(peak > 0) else np.zeros(len(edges))
-
-
 def oneshot(nodes, edges, cases, root, tip, E=E_MOD, a_min=A_MIN, a_max=A_MAX, a_init=A_INIT,
-            max_ratio=MAX_RATIO, buckling_allow=UB_A, states=None):
+            max_ratio=MAX_RATIO, buckling_allow=UB_A):
     """The one-shot design: areas A_min + s d from the current, two surrogate analyses of every case
     for the scale s, the member buckling bound on the area of every compressed member, the joint
-    area ratio, clip. states (keep masks of damaged states): the design for the intact lattice and
-    every state at once, d_e the largest over the intact lattice and the states, the scale fitted to
-    the largest stress of every state and case, the buckling bound under the most compressive force
-    of any state (the surrogate of a damaged state as in evaluate). Without states, the design of the
-    intact lattice alone, unchanged."""
+    area ratio, clip."""
     t0 = time.perf_counter()
     L = np.linalg.norm(nodes[edges[:, 1]] - nodes[edges[:, 0]], axis=1)
     d = demand(nodes, edges, cases, E)
-    for keep in (states or []):
-        d = np.maximum(d, _demand_damaged(nodes, edges, cases, E, keep, root))
     d = d / max(float(d.max()), 1e-30)
     scale = float(a_init)
     for _ in range(2):
@@ -287,15 +257,6 @@ def oneshot(nodes, edges, cases, root, tip, E=E_MOD, a_min=A_MIN, a_max=A_MAX, a
         r = tm.recover(tm.solve(cases))
         sig = float(np.max(r["sigma"]))
         N_worst = r["N"].min(axis=1)
-        if states:
-            reg = 1e-6 * np.median(E * areas / tm.L)
-            for keep in states:
-                tmd = GTSurrogateFEM(nodes, edges[keep], areas[keep], E, root, tip, reg=reg,
-                                     extra_fixed=orphans(edges, len(nodes), root, keep))
-                rd = tmd.recover(tmd.solve(transfer_loads(nodes, edges, root, keep, cases)))
-                sig = max(sig, float(np.max(rd["sigma"])))
-                nk = np.zeros(len(edges)); nk[keep] = rd["N"].min(axis=1)
-                N_worst = np.minimum(N_worst, nk)
         scale *= sig / SIG_T
     areas = a_min + scale * d
     comp = N_worst < 0.0
@@ -304,7 +265,7 @@ def oneshot(nodes, edges, cases, root, tip, E=E_MOD, a_min=A_MIN, a_max=A_MAX, a
     areas = node_area_compatibility(edges=edges, areas=areas, max_ratio=max_ratio, a_max=a_max)
     areas = np.clip(areas, a_min, a_max)
     return dict(areas=areas, mass=mass_of(nodes, edges, areas), wall=time.perf_counter() - t0,
-                truss_struct=2 * (1 + len(states or [])))
+                truss_struct=2)
 
 
 def fem_correct(nodes, edges, areas, cases, root, tip, states, E=E_MOD, target=0.99 * UB_A, a_min=A_MIN,

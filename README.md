@@ -58,23 +58,20 @@ counts and the correlations should be the same on your computer, and the times d
 The functions that the demos call are in `demo/tools.py`, one function per step, and they call the package
 `latticegraph`.
 
-A speedup printed by a demo comes from one run. The speedups in the paper come from repeated timing runs
-(`studies/timing.py`), so the two differ somewhat.
+A speedup printed by a demo comes from one run. The speedups in the paper come from two timing runs
+(`studies/timing.py`), so the two differ somewhat. In the timing runs, the graph tools and the short FEM tasks are timed
+as a whole. The time of a long FEM task, such as an optimization or the analysis of every damaged state, is the number
+of FEM analyses that its study made times the measured time of one FEM analysis of the same design
+(`studies/summary.py`).
 
-## The figures and tables of the paper
+## The numbers of the paper
 
-The records of every study are in `results/`. Three commands turn them into the numbers, the tables and the figures of
-the paper, in about two minutes.
+The records of every study are in `results/`. One command gathers them into `results/summary.json`, which holds every
+number that the paper reports.
 
 ```
-python studies/summary.py        # results/summary.json, every number that the paper reports
-python paper/tables.py           # paper/tables/, the rows of Table 1 and of the SI tables
-python paper/figures.py fig1 fig2 fig3 fig4 figS1 figS2 figS3 figS4 figS5     # paper/figures/
+python studies/summary.py
 ```
-
-The tables and figures made on our computer are in `paper/tables/` and `paper/figures/`, so a run of these commands
-should leave them unchanged. The figures use the Liberation Sans font. Without it matplotlib uses its default font and
-only the lettering differs.
 
 ## Rerun the studies
 
@@ -103,9 +100,8 @@ interrupted continues where it stopped.
 | `demo/` | The three demos, their functions (`tools.py`) and their expected output |
 | `studies/` | One script per study of the paper, the timing runs, the summary, the list of all studies and the comparison of a rerun with the paper |
 | `results/` | The saved results of the paper, one folder per study (JSON with the settings and results of a run, NPZ with its arrays), and `summary.json` |
-| `paper/` | The scripts that make the tables and figures of the paper from the saved results, with their output |
 | `tests/` | Checks of the package against reference outputs |
-| `docs/reproduce.md` | Every figure and table of the paper with its script, command and records |
+| `docs/reproduce.md` | Every figure and table of the paper with the study script, command and records behind it |
 | `docs/rerun_everything.md` | Step-by-step guide to rerun every study on a new computer |
 
 ## Words used in the code and the paper

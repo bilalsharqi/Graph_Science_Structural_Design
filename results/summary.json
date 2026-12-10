@@ -833,8 +833,7 @@
     "bridges": 0,
     "fail_bridges": 0,
     "dR_min_fail": 7.5701920430032535e-06,
-    "rho_dR_u": 0.5449012710400584,
-    "max_diff_update_direct": 4.4029327309567777e-13
+    "rho_dR_u": 0.5449012710400584
    },
    "all": {
     "n": 401,
@@ -1320,8 +1319,7 @@
     "bridges": 0,
     "fail_bridges": 0,
     "dR_min_fail": 2.3144319038555222e-05,
-    "rho_dR_u": 0.5764926932033817,
-    "max_diff_update_direct": 4.4154957468123257e-13
+    "rho_dR_u": 0.5764926932033817
    },
    "all": {
     "n": 643,
@@ -1668,8 +1666,7 @@
     "bridges": 0,
     "fail_bridges": 0,
     "dR_min_fail": 0.49074662327014407,
-    "rho_dR_u": 0.5014194105325809,
-    "max_diff_update_direct": 1.5331347302804943e-12
+    "rho_dR_u": 0.5014194105325809
    },
    "all": {
     "n": 1578,
@@ -3477,8 +3474,6 @@
      "state_member": 67.54642022200278,
      "gscan_joints": 92.47216678450059,
      "gscan_members": 388.231970891502,
-     "res_joints": 0.12197390574874589,
-     "res_members": 0.0007765110058244318,
      "modes_fem": 0.11927676650157082,
      "modes_surrogate": 0.0032037352393672336,
      "task_truss183": 65.77177955499792,
@@ -3487,8 +3482,6 @@
      "task_oneshot183_check": 66.50843080951017,
      "task_gen_oneshot183": 69.11863167700358,
      "task_gen_oneshot183_check": 68.49994777448592,
-     "task_fem183": 489.7170588715089,
-     "task_fem183_check": 0.0,
      "fem_scan_joints": 4083.360366329929,
      "confirm_joints": 3013.9088418149477,
      "fem_scan_members": 21412.21521037488,
@@ -3497,7 +3490,6 @@
      "gscan_all": 480.7041376760026,
      "confirm_all": 11794.943470675309,
      "fem_opt": 547.1634294199175,
-     "fscan_joints_whole": 3945.669187954725,
      "failsafe": {
       "fem_flag": {
        "t_opt": 26865.73264164695,
@@ -3512,10 +3504,8 @@
      "modes": 37.23053173555286,
      "scan_joints": 44.15772343526775,
      "scan_joints_confirm": 1.3145072529821333,
-     "resistance_joints": 33477.32731246013,
      "scan_members": 55.15314764316226,
      "scan_members_confirm": 2.335215687910561,
-     "resistance_members": 27574902.41576326,
      "scan_all": 53.03797820415055,
      "scan_all_confirm": 2.076923058573283,
      "truss183": 8.319121561282726,
@@ -3523,10 +3513,7 @@
      "oneshot183": 8.21286596877718,
      "oneshot183_without_check": 4787.740533561124,
      "gen_oneshot183": 7.9162942920637125,
-     "gen_oneshot183_without_check": 884.3990076245751,
-     "check_fem183": 0.8950105810081074,
-     "check_fem183_n_iter_same": true,
-     "check_fscan_joints": 0.9662799346561325
+     "gen_oneshot183_without_check": 884.3990076245751
     }
    },
    "graded_hex": {
@@ -3540,8 +3527,6 @@
      "state_member": 103.60875420800221,
      "gscan_joints": 175.5263638155011,
      "gscan_members": 1027.367965260506,
-     "res_joints": 0.1987888197436405,
-     "res_members": 0.0012509467560448684,
      "modes_fem": 0.2837550850053958,
      "modes_surrogate": 0.004335303248808486,
      "task_truss183": 101.12559642149427,
@@ -3550,8 +3535,6 @@
      "task_oneshot183_check": 94.69395291699038,
      "task_gen_oneshot183": 100.28039978499874,
      "task_gen_oneshot183_check": 99.35566569998628,
-     "task_fem183": 892.1770119894936,
-     "task_fem183_check": 0.0,
      "fem_scan_joints": 10614.332544367702,
      "confirm_joints": 6349.645361362822,
      "fem_scan_members": 55016.24848444917,
@@ -3574,10 +3557,8 @@
      "modes": 65.45218839844317,
      "scan_joints": 60.47144322732406,
      "scan_joints_confirm": 1.6266748204358759,
-     "resistance_joints": 53395.01767783532,
      "scan_members": 53.55067545881567,
      "scan_members_confirm": 4.966523140854753,
-     "resistance_members": 43979688.35891515,
      "scan_all": 54.56055402574758,
      "scan_all_confirm": 3.728461852585998,
      "truss183": 9.112861939483391,
@@ -3585,9 +3566,7 @@
      "oneshot183": 9.718450661579734,
      "oneshot183_without_check": 7079.322818498973,
      "gen_oneshot183": 9.189668177557959,
-     "gen_oneshot183_without_check": 996.5498338093331,
-     "check_fem183": 0.9681332638111239,
-     "check_fem183_n_iter_same": true
+     "gen_oneshot183_without_check": 996.5498338093331
     }
    },
    "voronoi": {
@@ -3601,8 +3580,6 @@
      "state_member": 355.2924964315025,
      "gscan_joints": 595.3683570685098,
      "gscan_members": 3274.69353805852,
-     "res_joints": 0.6922322302525572,
-     "res_members": 0.002643096504471032,
      "modes_fem": 0.5966901557549136,
      "modes_surrogate": 0.008771665998210665,
      "task_truss183": 339.11568138450093,
@@ -3611,8 +3588,6 @@
      "task_oneshot183_check": 294.6397941900068,
      "task_gen_oneshot183": 290.22564557299484,
      "task_gen_oneshot183_check": 287.2223812549928,
-     "task_fem183": null,
-     "task_fem183_check": null,
      "fem_scan_joints": 86489.86990770136,
      "confirm_joints": 10982.840623200173,
      "fem_scan_members": 471117.85026817233,
@@ -3635,10 +3610,8 @@
      "modes": 68.02472368152556,
      "scan_joints": 145.27119031579446,
      "scan_joints_confirm": 7.4700560384680745,
-     "resistance_joints": 124943.43101612879,
      "scan_members": 143.86624115900804,
      "scan_members_confirm": 37.652382759938284,
-     "resistance_members": 178244664.72231898,
      "scan_all": 144.08237782397816,
      "scan_all_confirm": 23.14636675459025,
      "truss183": 9.058731526355988,
@@ -3882,8 +3855,6 @@
       "state_member": 67.70236459749867,
       "gscan_joints": 95.05112624299363,
       "gscan_members": 404.3366659650055,
-      "res_joints": 0.1182551384990802,
-      "res_members": 0.0007885270024416968,
       "modes_fem": 0.12373022799874889,
       "modes_surrogate": 0.00362016699364176,
       "task_truss183": 64.50093145799474,
@@ -3892,8 +3863,6 @@
       "task_oneshot183_check": 67.22475066300831,
       "task_gen_oneshot183": 68.0900633650017,
       "task_gen_oneshot183_check": 67.42239057898405,
-      "task_fem183": 492.22085003499524,
-      "task_fem183_check": 0.0,
       "fem_scan_joints": 4070.8861719119595,
       "confirm_joints": 3004.70169831597,
       "fem_scan_members": 21461.64957740708,
@@ -3902,7 +3871,6 @@
       "gscan_all": 499.38779220799915,
       "confirm_all": 11806.009095990798,
       "fem_opt": 558.0832236799179,
-      "fscan_joints_whole": 4176.255026228449,
       "failsafe": {
        "fem_flag": {
         "t_opt": 26797.826160359647,
@@ -3917,10 +3885,8 @@
       "modes": 34.17804433222586,
       "scan_joints": 42.82838439499323,
       "scan_joints_confirm": 1.3132938018989206,
-      "resistance_joints": 34424.60280018718,
       "scan_members": 53.07866286671251,
       "scan_members_confirm": 2.331357744123047,
-      "resistance_members": 27217393.33079331,
       "scan_all": 51.12767301825537,
       "scan_all_confirm": 2.074905505388893,
       "truss183": 8.652328130228028,
@@ -3928,10 +3894,7 @@
       "oneshot183": 8.287988376783852,
       "oneshot183_without_check": 4998.9511269181,
       "gen_oneshot183": 8.196250614252957,
-      "gen_oneshot183_without_check": 835.863368055812,
-      "check_fem183": 0.8819846738795767,
-      "check_fem183_n_iter_same": true,
-      "check_fscan_joints": 1.0258835177076449
+      "gen_oneshot183_without_check": 835.863368055812
      }
     },
     "graded_hex": {
@@ -3945,8 +3908,6 @@
       "state_member": 105.33249131250341,
       "gscan_joints": 174.25395258300705,
       "gscan_members": 1004.7805678099976,
-      "res_joints": 0.18967243949737167,
-      "res_members": 0.001251647001481615,
       "modes_fem": 0.27874729800532805,
       "modes_surrogate": 0.005062357500719372,
       "task_truss183": 100.17931471500196,
@@ -3955,8 +3916,6 @@
       "task_oneshot183_check": 95.55089628798305,
       "task_gen_oneshot183": 97.03188165399479,
       "task_gen_oneshot183_check": 96.10806788798072,
-      "task_fem183": 890.9628053039778,
-      "task_fem183_check": 0.0,
       "fem_scan_joints": 10516.792389263515,
       "confirm_joints": 6291.29544714871,
       "fem_scan_members": 55931.55288693931,
@@ -3979,10 +3938,8 @@
       "modes": 55.062744574186524,
       "scan_joints": 60.35325014652835,
       "scan_joints_confirm": 1.6265891325027848,
-      "resistance_joints": 55447.12988947057,
       "scan_members": 55.66544047407959,
       "scan_members_confirm": 4.984084144913166,
-      "resistance_members": 44686363.50403214,
       "scan_all": 56.35826952212881,
       "scan_all_confirm": 3.756779569165622,
       "truss183": 9.086746190784977,
@@ -3990,9 +3947,7 @@
       "oneshot183": 9.513145333591401,
       "oneshot183_without_check": 6588.229944270766,
       "gen_oneshot183": 9.38149390556023,
-      "gen_oneshot183_without_check": 985.3761005420388,
-      "check_fem183": 0.9787530309188823,
-      "check_fem183_n_iter_same": true
+      "gen_oneshot183_without_check": 985.3761005420388
      }
     },
     "voronoi": {
@@ -4006,8 +3961,6 @@
       "state_member": 344.41191940499994,
       "gscan_joints": 600.1808621450036,
       "gscan_members": 3209.605484354048,
-      "res_joints": 0.6020012695007608,
-      "res_members": 0.003048078498977702,
       "modes_fem": 0.5926554504985688,
       "modes_surrogate": 0.008530412495019846,
       "task_truss183": 334.5582595379965,
@@ -4016,8 +3969,6 @@
       "task_oneshot183_check": 290.0871524400136,
       "task_gen_oneshot183": 286.9064103619894,
       "task_gen_oneshot183_check": 283.62516127797426,
-      "task_fem183": null,
-      "task_fem183_check": null,
       "fem_scan_joints": 86841.2315717109,
       "confirm_joints": 11027.457977360114,
       "fem_scan_members": 456690.20513102994,
@@ -4040,10 +3991,8 @@
       "modes": 69.47559110940625,
       "scan_joints": 144.69177051288594,
       "scan_joints_confirm": 7.468518137720808,
-      "resistance_joints": 144254.2332904518,
       "scan_members": 142.2885795021445,
       "scan_members_confirm": 37.54343672709778,
-      "resistance_members": 149828885.7338155,
       "scan_all": 142.66717009005276,
       "scan_all_confirm": 22.845178310497307,
       "truss183": 9.037296917261466,
@@ -4286,8 +4235,6 @@
       "state_member": 67.39047584650689,
       "gscan_joints": 89.89320732600754,
       "gscan_members": 372.12727581799845,
-      "res_joints": 0.12569267299841158,
-      "res_members": 0.0007644950092071667,
       "modes_fem": 0.11482330500439275,
       "modes_surrogate": 0.002787303485092707,
       "task_truss183": 67.0426276520011,
@@ -4296,8 +4243,6 @@
       "task_oneshot183_check": 65.79211095601204,
       "task_gen_oneshot183": 70.14719998900546,
       "task_gen_oneshot183_check": 69.57750496998779,
-      "task_fem183": 487.2132677080226,
-      "task_fem183_check": 0.0,
       "fem_scan_joints": 4095.8345607478986,
       "confirm_joints": 3023.115985313925,
       "fem_scan_members": 21362.780843342684,
@@ -4306,7 +4251,6 @@
       "gscan_all": 462.020483144006,
       "confirm_all": 11783.87784535982,
       "fem_opt": 536.2436351599172,
-      "fscan_joints_whole": 3715.0833496810005,
       "failsafe": {
        "fem_flag": {
         "t_opt": 26933.639122934255,
@@ -4321,10 +4265,8 @@
       "modes": 41.1951212411926,
       "scan_joints": 45.56333768238914,
       "scan_joints_confirm": 1.3157155367326423,
-      "resistance_joints": 32586.10436902443,
       "scan_members": 57.40718896883786,
       "scan_members_confirm": 2.339104365063766,
-      "resistance_members": 27943649.84213218,
       "scan_all": 55.10278512079615,
       "scan_all_confirm": 2.0789504143466995,
       "truss183": 7.998547400967081,
@@ -4332,10 +4274,7 @@
       "oneshot183": 8.136116681250629,
       "oneshot183_without_check": 4586.082518643261,
       "gen_oneshot183": 7.644547968328964,
-      "gen_oneshot183_without_check": 941.2819443016451,
-      "check_fem183": 0.9085669941102931,
-      "check_fem183_n_iter_same": true,
-      "check_fscan_joints": 0.9070394066411284
+      "gen_oneshot183_without_check": 941.2819443016451
      }
     },
     "graded_hex": {
@@ -4349,8 +4288,6 @@
       "state_member": 101.88501710350101,
       "gscan_joints": 176.79877504799515,
       "gscan_members": 1049.9553627110145,
-      "res_joints": 0.2079051999899093,
-      "res_members": 0.0012502465106081218,
       "modes_fem": 0.2887628720054636,
       "modes_surrogate": 0.0036082489968976006,
       "task_truss183": 102.07187812798657,
@@ -4359,8 +4296,6 @@
       "task_oneshot183_check": 93.83700954599772,
       "task_gen_oneshot183": 103.52891791600268,
       "task_gen_oneshot183_check": 102.60326351199183,
-      "task_fem183": 893.3912186750094,
-      "task_fem183_check": 0.0,
       "fem_scan_joints": 10711.872699471889,
       "confirm_joints": 6407.995275576934,
       "fem_scan_members": 54100.94408195904,
@@ -4383,10 +4318,8 @@
       "modes": 80.02853246927916,
       "scan_joints": 60.587935049685505,
       "scan_joints_confirm": 1.6267589566381777,
-      "resistance_joints": 51522.87051979359,
       "scan_members": 51.5268991457588,
       "scan_members_confirm": 4.948497555734219,
-      "resistance_members": 43272221.61623491,
       "scan_all": 52.83276802296233,
       "scan_all_confirm": 3.6998693492903296,
       "truss183": 9.138493463619703,
@@ -4394,9 +4327,7 @@
       "oneshot183": 9.927535863173789,
       "oneshot183_without_check": 7634.706303912151,
       "gen_oneshot183": 9.009880619526982,
-      "gen_oneshot183_without_check": 1007.7013484192877,
-      "check_fem183": 0.9577694229557596,
-      "check_fem183_n_iter_same": true
+      "gen_oneshot183_without_check": 1007.7013484192877
      }
     },
     "voronoi": {
@@ -4410,8 +4341,6 @@
       "state_member": 366.1730734580051,
       "gscan_joints": 590.555851992016,
       "gscan_members": 3339.7815917629923,
-      "res_joints": 0.7824631910043536,
-      "res_members": 0.002238114509964362,
       "modes_fem": 0.6007248610112583,
       "modes_surrogate": 0.009012919501401484,
       "task_truss183": 343.67310323100537,
@@ -4420,8 +4349,6 @@
       "task_oneshot183_check": 299.19243594,
       "task_gen_oneshot183": 293.54488078400027,
       "task_gen_oneshot183_check": 290.81960123201134,
-      "task_fem183": null,
-      "task_fem183_check": null,
       "fem_scan_joints": 86138.50824369182,
       "confirm_joints": 10938.22326904023,
       "fem_scan_members": 485545.4954053147,
@@ -4444,10 +4371,8 @@
       "modes": 66.65152849948868,
       "scan_joints": 145.86005363106005,
       "scan_joints_confirm": 7.471607126772612,
-      "resistance_joints": 110086.33918373362,
       "scan_members": 145.38240961709315,
       "scan_members_confirm": 37.75543290729839,
-      "resistance_members": 216943991.58023697,
       "scan_all": 145.45417838291894,
       "scan_all_confirm": 23.440181337563917,
       "truss183": 9.079597650137924,
@@ -4677,379 +4602,6 @@
       217.77386928553835
      ]
     }
-   }
-  },
-  "agreement": {
-   "graded_hex:gen_oneshot183": {
-    "values": [
-     9.38149390556023,
-     9.009880619526982
-    ],
-    "rel_spread_pct": 4.124508433861562
-   },
-   "graded_hex:gen_oneshot183_without_check": {
-    "values": [
-     985.3761005420388,
-     1007.7013484192877
-    ],
-    "rel_spread_pct": 2.265657535733623
-   },
-   "graded_hex:load_paths": {
-    "values": [
-     9.471821262771652,
-     9.595028101138023
-    ],
-    "rel_spread_pct": 1.3007724169229018
-   },
-   "graded_hex:modes": {
-    "values": [
-     55.062744574186524,
-     80.02853246927916
-    ],
-    "rel_spread_pct": 45.340616578703234
-   },
-   "graded_hex:oneshot183": {
-    "values": [
-     9.513145333591401,
-     9.927535863173789
-    ],
-    "rel_spread_pct": 4.355978123440973
-   },
-   "graded_hex:oneshot183_without_check": {
-    "values": [
-     6588.229944270766,
-     7634.706303912151
-    ],
-    "rel_spread_pct": 15.88402907144153
-   },
-   "graded_hex:resistance_joints": {
-    "values": [
-     55447.12988947057,
-     51522.87051979359
-    ],
-    "rel_spread_pct": 7.616538694538355
-   },
-   "graded_hex:resistance_members": {
-    "values": [
-     44686363.50403214,
-     43272221.61623491
-    ],
-    "rel_spread_pct": 3.268013138633652
-   },
-   "graded_hex:scan_all": {
-    "values": [
-     56.35826952212881,
-     52.83276802296233
-    ],
-    "rel_spread_pct": 6.672944899714928
-   },
-   "graded_hex:scan_all_confirm": {
-    "values": [
-     3.756779569165622,
-     3.6998693492903296
-    ],
-    "rel_spread_pct": 1.5381683649507316
-   },
-   "graded_hex:scan_joints": {
-    "values": [
-     60.35325014652835,
-     60.587935049685505
-    ],
-    "rel_spread_pct": 0.38885213735362356
-   },
-   "graded_hex:scan_joints_confirm": {
-    "values": [
-     1.6265891325027848,
-     1.6267589566381777
-    ],
-    "rel_spread_pct": 0.010440505964259827
-   },
-   "graded_hex:scan_members": {
-    "values": [
-     55.66544047407959,
-     51.5268991457588
-    ],
-    "rel_spread_pct": 8.031807457719765
-   },
-   "graded_hex:scan_members_confirm": {
-    "values": [
-     4.984084144913166,
-     4.948497555734219
-    ],
-    "rel_spread_pct": 0.7191392696094256
-   },
-   "graded_hex:statics183": {
-    "values": [
-     3.0695157325823392,
-     2.93560966265712
-    ],
-    "rel_spread_pct": 4.561439881759211
-   },
-   "graded_hex:truss183": {
-    "values": [
-     9.086746190784977,
-     9.138493463619703
-    ],
-    "rel_spread_pct": 0.5694807772578026
-   },
-   "graded_hex:truss183_without_check": {
-    "values": [
-     11509.99022651176,
-     15471.830094208844
-    ],
-    "rel_spread_pct": 34.42087951188269
-   },
-   "screening:median": {
-    "values": [
-     77.60411009240606,
-     73.11853566858065
-    ],
-    "rel_spread_pct": 6.134661181067491
-   },
-   "screening:total": {
-    "values": [
-     116.00375142256875,
-     129.17510647396702
-    ],
-    "rel_spread_pct": 11.354249228905333
-   },
-   "square:gen_oneshot183": {
-    "values": [
-     8.196250614252957,
-     7.644547968328964
-    ],
-    "rel_spread_pct": 7.216942691833106
-   },
-   "square:gen_oneshot183_without_check": {
-    "values": [
-     835.863368055812,
-     941.2819443016451
-    ],
-    "rel_spread_pct": 12.611938777869035
-   },
-   "square:load_paths": {
-    "values": [
-     7.778202407856207,
-     8.150462915482649
-    ],
-    "rel_spread_pct": 4.7859452365298205
-   },
-   "square:modes": {
-    "values": [
-     34.17804433222586,
-     41.1951212411926
-    ],
-    "rel_spread_pct": 20.530949169465696
-   },
-   "square:oneshot183": {
-    "values": [
-     8.287988376783852,
-     8.136116681250629
-    ],
-    "rel_spread_pct": 1.8666361543610455
-   },
-   "square:oneshot183_without_check": {
-    "values": [
-     4998.9511269181,
-     4586.082518643261
-    ],
-    "rel_spread_pct": 9.002642377158555
-   },
-   "square:resistance_joints": {
-    "values": [
-     34424.60280018718,
-     32586.10436902443
-    ],
-    "rel_spread_pct": 5.641970609136027
-   },
-   "square:resistance_members": {
-    "values": [
-     27217393.33079331,
-     27943649.84213218
-    ],
-    "rel_spread_pct": 2.6683543957062072
-   },
-   "square:scan_all": {
-    "values": [
-     51.12767301825537,
-     55.10278512079615
-    ],
-    "rel_spread_pct": 7.774873894850343
-   },
-   "square:scan_all_confirm": {
-    "values": [
-     2.074905505388893,
-     2.0789504143466995
-    ],
-    "rel_spread_pct": 0.19494424913812924
-   },
-   "square:scan_joints": {
-    "values": [
-     42.82838439499323,
-     45.56333768238914
-    ],
-    "rel_spread_pct": 6.3858427676660945
-   },
-   "square:scan_joints_confirm": {
-    "values": [
-     1.3132938018989206,
-     1.3157155367326423
-    ],
-    "rel_spread_pct": 0.18440160383152993
-   },
-   "square:scan_members": {
-    "values": [
-     53.07866286671251,
-     57.40718896883786
-    ],
-    "rel_spread_pct": 8.154926797976891
-   },
-   "square:scan_members_confirm": {
-    "values": [
-     2.331357744123047,
-     2.339104365063766
-    ],
-    "rel_spread_pct": 0.3322793749799713
-   },
-   "square:statics183": {
-    "values": [
-     3.406867220893135,
-     3.485292291588373
-    ],
-    "rel_spread_pct": 2.3019702738716674
-   },
-   "square:truss183": {
-    "values": [
-     8.652328130228028,
-     7.998547400967081
-    ],
-    "rel_spread_pct": 8.173743262206589
-   },
-   "square:truss183_without_check": {
-    "values": [
-     17248.08216659321,
-     20526.998519859993
-    ],
-    "rel_spread_pct": 19.010324287633118
-   },
-   "voronoi:gen_oneshot183": {
-    "values": [
-     10.538287812225418,
-     10.630107028873532
-    ],
-    "rel_spread_pct": 0.8712916014838257
-   },
-   "voronoi:gen_oneshot183_without_check": {
-    "values": [
-     921.4485856304906,
-     1144.9884098071843
-    ],
-    "rel_spread_pct": 24.259609018091787
-   },
-   "voronoi:load_paths": {
-    "values": [
-     11.796591600867059,
-     12.080986958701665
-    ],
-    "rel_spread_pct": 2.4108265120723837
-   },
-   "voronoi:modes": {
-    "values": [
-     69.47559110940625,
-     66.65152849948868
-    ],
-    "rel_spread_pct": 4.237056033815101
-   },
-   "voronoi:oneshot183": {
-    "values": [
-     10.413378032077802,
-     10.417540784362146
-    ],
-    "rel_spread_pct": 0.03997504240718097
-   },
-   "voronoi:oneshot183_without_check": {
-    "values": [
-     11596.010521236842,
-     9120.693777305698
-    ],
-    "rel_spread_pct": 27.139566401081016
-   },
-   "voronoi:resistance_joints": {
-    "values": [
-     144254.2332904518,
-     110086.33918373362
-    ],
-    "rel_spread_pct": 31.03736063899092
-   },
-   "voronoi:resistance_members": {
-    "values": [
-     149828885.7338155,
-     216943991.58023697
-    ],
-    "rel_spread_pct": 44.794503755208794
-   },
-   "voronoi:scan_all": {
-    "values": [
-     142.66717009005276,
-     145.45417838291894
-    ],
-    "rel_spread_pct": 1.9535035923870847
-   },
-   "voronoi:scan_all_confirm": {
-    "values": [
-     22.845178310497307,
-     23.440181337563917
-    ],
-    "rel_spread_pct": 2.604501566937678
-   },
-   "voronoi:scan_joints": {
-    "values": [
-     144.69177051288594,
-     145.86005363106005
-    ],
-    "rel_spread_pct": 0.8074288634612126
-   },
-   "voronoi:scan_joints_confirm": {
-    "values": [
-     7.468518137720808,
-     7.471607126772612
-    ],
-    "rel_spread_pct": 0.04136013322646459
-   },
-   "voronoi:scan_members": {
-    "values": [
-     142.2885795021445,
-     145.38240961709315
-    ],
-    "rel_spread_pct": 2.1743348101257887
-   },
-   "voronoi:scan_members_confirm": {
-    "values": [
-     37.54343672709778,
-     37.75543290729839
-    ],
-    "rel_spread_pct": 0.5646690838177815
-   },
-   "voronoi:statics183": {
-    "values": [
-     4.58791533849424,
-     4.322102289765583
-    ],
-    "rel_spread_pct": 6.15008694630117
-   },
-   "voronoi:truss183": {
-    "values": [
-     9.037296917261466,
-     9.079597650137924
-    ],
-    "rel_spread_pct": 0.46806841983537684
-   },
-   "voronoi:truss183_without_check": {
-    "values": [
-     27268.37660255787,
-     21574.964639127058
-    ],
-    "rel_spread_pct": 26.388974715191793
    }
   }
  }

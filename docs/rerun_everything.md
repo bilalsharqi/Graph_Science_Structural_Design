@@ -90,16 +90,14 @@ python studies/timing_runner.py pass2 86400
 python studies/run_queue.py studies/other_fields.txt 1
 ```
 
-## 7. Make the numbers, tables and figures of the rerun
+## 7. Make the numbers of the rerun
 
 ```
 python studies/summary.py
-python paper/tables.py
-python paper/figures.py fig1 fig2 fig3 fig4 figS1 figS2 figS3 figS4 figS5
 ```
 
-With `RESULTS_DIR` set, the tables and figures go to `results_rerun/paper/`, beside the ones of the paper in `paper/`.
-The designs, masses and counts in them should match the paper. The speedups come from the times measured on the new
+With `RESULTS_DIR` set, the summary goes to `results_rerun/summary.json`. The designs, masses and counts in it should
+match the paper. The speedups come from the times measured on the new
 computer and will differ somewhat from the paper.
 
 ## To start over

@@ -28,8 +28,6 @@ from __future__ import annotations
 
 import numpy as np
 
-from . import geometric as GM
-
 
 def _gen_eig_max(A, B):
     """Largest eigenvalue of A_k x = g B x for a stack A (K,m,m), one SPD B."""

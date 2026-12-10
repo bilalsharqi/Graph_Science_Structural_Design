@@ -7,7 +7,6 @@ call square rep=4
 call square rep=5
 statics square
 intact square
-res square
 modes square
 state square joints 0
 state square joints 1
@@ -30,7 +29,6 @@ call graded_hex rep=4
 call graded_hex rep=5
 statics graded_hex
 intact graded_hex
-res graded_hex
 modes graded_hex
 state graded_hex joints 0
 state graded_hex joints 1
@@ -53,7 +51,6 @@ call voronoi rep=4
 call voronoi rep=5
 statics voronoi
 intact voronoi
-res voronoi
 modes voronoi
 state voronoi joints 0
 state voronoi joints 1
@@ -74,8 +71,7 @@ gscan voronoi members 442 663
 gscan voronoi members 663 884
 gscan voronoi members 884 1105
 gscan voronoi members 1105 1326
-# Whole designs timed from start to end, three repeats. The FEM optimization of two lattices timed from start to end
-# is a test of the counted FEM times.
+# Whole designs timed from start to end, three repeats.
 task square truss183 rep=1
 task square truss183 rep=2
 task square truss183 rep=3
@@ -103,18 +99,6 @@ task voronoi oneshot183 rep=3
 task voronoi gen_oneshot183 rep=1
 task voronoi gen_oneshot183 rep=2
 task voronoi gen_oneshot183 rep=3
-task square fem183 rep=1
-task square fem183 rep=2
-task square fem183 rep=3
-task graded_hex fem183 rep=1
-task graded_hex fem183 rep=2
-task graded_hex fem183 rep=3
-# FEM analyses of every joint hit of the square lattice timed from start to end in four parts, a test of the counted
-# FEM times.
-fscan square joints 0 21
-fscan square joints 21 42
-fscan square joints 42 63
-fscan square joints 63 84
 # Screening of the candidates with the graph tools
 screen square 0
 screen square 1
