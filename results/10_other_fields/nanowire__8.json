@@ -1,0 +1,38 @@
+{
+ "field": "nanowire",
+ "size": 8.0,
+ "n_joints": 78537,
+ "n_elements": 140131,
+ "fem_unknowns": 470226,
+ "t_model": 1.4579363130000047,
+ "t_fem_state": 6.320912403999955,
+ "t_fem_states": [
+  6.320912403999955,
+  5.54887076600005,
+  6.441954721000002
+ ],
+ "t_network_scan_timed": 18.17053670300004,
+ "t_network_setup": 0.21749931700003344,
+ "n_members_timed": 4096,
+ "fem_scan": 885755.7760849177,
+ "network_scan": 614.4208884619138,
+ "speedup": 1441.6107797087423,
+ "max_diff_vs_inverse": null,
+ "peak_memory_gb": 4.16442,
+ "provenance": {
+  "script": "studies/p10_fields.py",
+  "script_md5": "718c1805be2e7b6204e2caa316ecfe03",
+  "package_md5": "2d18678b1a547bf4cbdd6c9fbd1c119d",
+  "date": "2026-11-20 20:41:59",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1"
+  },
+  "buckling_solver": "nastran",
+  "elements_per_member": 1
+ }
+}

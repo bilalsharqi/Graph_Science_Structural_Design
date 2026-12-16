@@ -1,0 +1,52 @@
+{
+ "family": "graded_hex",
+ "run": "fem183",
+ "mass": 18.652974168908116,
+ "mass_baseline_fem": 17.916054720531367,
+ "dm_vs_baseline_fem_pct": 4.113179267823153,
+ "check": {
+  "passed": true,
+  "sigma_mpa": 199.81834227946007,
+  "asm": 0.5433922105064474,
+  "tip_mm": 117.7674811464582,
+  "ub_member": 0.6774012060513895,
+  "joint": 4.0
+ },
+ "wall_records": 217.73323851500004,
+ "converged": true,
+ "n_iter": 9,
+ "counts": {
+  "fem_struct": 9,
+  "fem_buck": 1647,
+  "truss_struct": 0,
+  "check_struct": 0,
+  "check_buck": 0
+ },
+ "hist": [
+  48.424846479078205,
+  17.004149032138088,
+  20.493398839804428,
+  18.332929893936825,
+  18.77039460846128,
+  18.601337911450674,
+  18.660231642925257,
+  18.644662410274456,
+  18.652974168908116
+ ],
+ "provenance": {
+  "script": "studies/07_lattice_generation.py",
+  "script_md5": "8104cc1b386a685ca78aedb6057b4e64",
+  "package_md5": "3629b2d8a509cf13745770aa3c53be5d",
+  "date": "2026-12-15 11:46:02",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ }
+}

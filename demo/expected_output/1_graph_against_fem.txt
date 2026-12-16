@@ -1,0 +1,14 @@
+Square lattice with 90 joints, mass 13.54 kg, 183 load cases
+
+GT surrogate FEM against the frame FEM, all members and all load cases
+  correlation of the member forces        1.0000 (the smallest over the load cases)
+  largest tip deflection, FEM             77.4 mm
+  largest tip deflection, GT surrogate    77.6 mm
+  time, FEM                               90 ms
+  time, GT surrogate FEM                  4 ms  (25 times faster)
+
+Electrical current against the FEM stress, lattice with uniform members, 5 g maneuver
+  correlation of the current with the stress   0.85
+  time of the current                          1 ms
+
+Figure saved in demo/output/1_graph_against_fem.png

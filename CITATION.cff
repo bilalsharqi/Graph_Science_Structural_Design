@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Graph_Science_Structural_Design: code and data of From graph science to damage-tolerant design of lattice structures"
+authors:
+  - family-names: Sharqi
+    given-names: Bilal
+  - family-names: Silber
+    given-names: Itai
+  - family-names: Cesnik
+    given-names: Carlos E. S.
+  - family-names: Kotov
+    given-names: Nicholas A.
+license: MIT
+repository-code: "https://github.com/bilalsharqi/Graph_Science_Structural_Design"
+preferred-citation:
+  type: article
+  title: "From graph science to damage-tolerant design of lattice structures"
+  authors:
+    - family-names: Sharqi
+      given-names: Bilal
+    - family-names: Silber
+      given-names: Itai
+    - family-names: Cesnik
+      given-names: Carlos E. S.
+    - family-names: Kotov
+      given-names: Nicholas A.
+  year: 2026
+  status: submitted

@@ -1,0 +1,39 @@
+{
+ "family": "graded_hex",
+ "run": "oneshot183",
+ "mass": 21.381127679816842,
+ "mass_baseline_fem": 17.916054720531367,
+ "dm_vs_baseline_fem_pct": 19.340602679196927,
+ "check": {
+  "passed": true,
+  "sigma_mpa": 184.15839816499457,
+  "asm": 0.491977488500171,
+  "tip_mm": 110.04508976778843,
+  "ub_member": 0.6751671166330083,
+  "joint": 4.0
+ },
+ "wall_records": 20.479555979999986,
+ "converged": null,
+ "n_iter": 0,
+ "counts": {
+  "truss_struct": 2,
+  "check_struct": 1,
+  "check_buck": 183
+ },
+ "provenance": {
+  "script": "studies/07_lattice_generation.py",
+  "script_md5": "8104cc1b386a685ca78aedb6057b4e64",
+  "package_md5": "3629b2d8a509cf13745770aa3c53be5d",
+  "date": "2026-12-15 11:42:15",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ }
+}

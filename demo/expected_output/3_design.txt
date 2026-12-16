@@ -1,0 +1,19 @@
+Design with the graph tools
+  mass                                    13.56 kg after 8 steps
+  within the limits in the FEM analysis   yes
+    largest stress                        93 MPa (limit 250)
+    frame buckling load fraction          0.51 (limit 0.67)
+    tip deflection                        77 mm (limit 250)
+  time of the graph steps                 28 ms
+  time of the FEM analysis that verifies  15.0 s
+
+Reference design with the FEM in every step (running, a few minutes)
+  mass                                    13.54 kg after 8 steps
+  time                                    114 s
+
+Graph tools against the FEM optimization
+  difference in mass                      +0.13 %
+  speedup of the graph steps              about 4,000 times
+  speedup with the verifying FEM analysis 7.6 times
+
+Figure saved in demo/output/3_design.png

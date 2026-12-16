@@ -1,0 +1,19 @@
+[
+ {
+  "t": 930.7944721140084,
+  "t_setup": 361.4439014689997,
+  "n": 221,
+  "start": 442,
+  "stop": 663,
+  "n_all": 1326,
+  "date": "2026-11-16 15:32:14",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  }
+ }
+]

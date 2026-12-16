@@ -1,0 +1,16 @@
+[
+ {
+  "t_graph": 69.38008128598449,
+  "n_states": 66,
+  "mechanisms": 0,
+  "date": "2026-11-15 21:20:46",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  }
+ }
+]

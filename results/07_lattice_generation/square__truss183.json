@@ -1,0 +1,56 @@
+{
+ "family": "square",
+ "run": "truss183",
+ "start": "oneshot183",
+ "mass": 13.612679381852034,
+ "mass_fem": 13.606826028278359,
+ "n_fem": 9,
+ "dm_pct": 0.04301777329636103,
+ "mass_oneshot": 14.51060455815678,
+ "dm_oneshot_pct": 6.642096606513115,
+ "converged": true,
+ "n_steps": 6,
+ "fem_analyses": 1,
+ "counts": {
+  "fem_struct": 0,
+  "fem_buck": 0,
+  "truss_struct": 6,
+  "check_struct": 1,
+  "check_buck": 183
+ },
+ "hist": [
+  14.51060455815678,
+  13.682823200170844,
+  13.693941669052807,
+  13.624460569461542,
+  13.619963870916827,
+  13.612679381852034
+ ],
+ "t_check_records": 13.537610592999954,
+ "wall_records": 13.55745132700008,
+ "t_surrogate_records": 0.01984073400012676,
+ "check": {
+  "passed": true,
+  "sigma_mpa": 219.4415158572592,
+  "asm": 0.5483961031706048,
+  "tip_mm": 116.44938438183715,
+  "ub_member": 0.6836588849411841,
+  "joint": 4.0
+ },
+ "provenance": {
+  "script": "studies/07_design_generated_lattice.py",
+  "script_md5": "899eb221b7ffd9068cae61417a7924d5",
+  "package_md5": "3629b2d8a509cf13745770aa3c53be5d",
+  "date": "2026-12-15 11:41:47",
+  "computer": {
+   "node": "vm",
+   "system": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "python": "3.13.18",
+   "numpy": "2.2.6",
+   "scipy": "1.15.3"
+  },
+  "buckling_solver": "records",
+  "elements_per_member": 4
+ }
+}
